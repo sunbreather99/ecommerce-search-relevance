@@ -1,0 +1,51 @@
+{
+  "tfidf_cosine": {
+    "model_name": "TF-IDF Cosine Similarity",
+    "type": "unsupervised_lexical",
+    "ranking_metrics": {
+      "ndcg@10": 0.4031591828917968,
+      "mrr": 0.35442382073972606,
+      "num_evaluated_queries": 53
+    },
+    "latency_ms": {
+      "batch_1_per_pair": 4.245,
+      "batch_32_per_pair": 0.247
+    }
+  },
+  "handcrafted_gbdt": {
+    "model_name": "Hand-crafted Features + GBDT",
+    "type": "supervised_tabular_lexical",
+    "train_time_seconds": 44.67,
+    "ranking_metrics": {
+      "ndcg@10": 0.39073821522283286,
+      "mrr": 0.3511332580629715,
+      "num_evaluated_queries": 53
+    },
+    "classification_metrics": {
+      "accuracy": 0.3567758509955042,
+      "macro_f1": 0.2673115644811547,
+      "weighted_f1": 0.38806591381709804,
+      "f1_E": 0.1116564417177914,
+      "f1_S": 0.1375770020533881,
+      "f1_C": 0.43915343915343913,
+      "f1_I": 0.380859375
+    },
+    "feature_names": [
+      "tfidf_cos_title",
+      "tfidf_cos_desc",
+      "bm25_title",
+      "token_overlap_ratio",
+      "token_coverage_ratio",
+      "char_jaccard_3gram",
+      "length_ratio",
+      "query_len",
+      "title_len",
+      "brand_match",
+      "exact_match_flag"
+    ],
+    "latency_ms": {
+      "batch_1_per_pair": 52.031,
+      "batch_32_per_pair": 3.062
+    }
+  }
+}
