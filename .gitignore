@@ -17,7 +17,7 @@ ENV/
 env/
 
 # Model weights and checkpoints
-models/
+/models/
 *.pt
 *.bin
 *.onnx
