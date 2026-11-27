@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 # Data files (raw and processed data must not be committed)
-data/
+/data/
 *.parquet
 *.csv.gz
 *.tar.gz
