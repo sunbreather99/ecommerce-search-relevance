@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files (raw and processed data must not be committed)
+data/
+*.parquet
+*.csv.gz
+*.tar.gz
+*.zip
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Model weights and checkpoints
+models/
+*.pt
+*.bin
+*.onnx
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
