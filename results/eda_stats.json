@@ -1,0 +1,153 @@
+{
+  "query_length_stats": {
+    "num_unique_queries": 242,
+    "token_length_mean": 3.5454545454545454,
+    "token_length_median": 3.0,
+    "token_length_p95": 6.0,
+    "token_length_min": 1,
+    "token_length_max": 8,
+    "char_length_mean": 20.776859504132233,
+    "char_length_median": 20.0
+  },
+  "label_counts": {
+    "I": 18990,
+    "C": 18955,
+    "S": 1809,
+    "E": 1809
+  },
+  "label_percentages": {
+    "I": 45.69,
+    "C": 45.61,
+    "S": 4.35,
+    "E": 4.35
+  },
+  "top_query_terms": [
+    [
+      "women",
+      12
+    ],
+    [
+      "without",
+      9
+    ],
+    [
+      "men",
+      8
+    ],
+    [
+      "long",
+      5
+    ],
+    [
+      "pro",
+      5
+    ],
+    [
+      "mini",
+      5
+    ],
+    [
+      "10",
+      5
+    ],
+    [
+      "red",
+      4
+    ],
+    [
+      "hair",
+      4
+    ],
+    [
+      "de",
+      4
+    ],
+    [
+      "white",
+      4
+    ],
+    [
+      "not",
+      4
+    ],
+    [
+      "girls",
+      4
+    ],
+    [
+      "bed",
+      4
+    ],
+    [
+      "shirts",
+      4
+    ],
+    [
+      "black",
+      3
+    ],
+    [
+      "apple",
+      3
+    ],
+    [
+      "sleeve",
+      3
+    ],
+    [
+      "costume",
+      3
+    ],
+    [
+      "box",
+      3
+    ]
+  ],
+  "product_length_stats": {
+    "title_token_mean": 18.554555734667854,
+    "title_token_median": 18.0,
+    "title_token_p95": 32.0
+  },
+  "hard_examples": [
+    {
+      "query": "bayer tapeworm dewormer cat",
+      "product_title": "Bayer Expert Care Tapeworm Dewormer for Cats and Kittens",
+      "brand": "Bayer Expert Care",
+      "esci_label": "C",
+      "token_overlap": 0.75,
+      "challenge": "High lexical overlap with query but is a Complement accessory, not target item"
+    },
+    {
+      "query": "bayer tapeworm dewormer cat",
+      "product_title": "Bayer Tapeworm Dewormer (Praziquantel Tablets) for Cats, 3-Count Praziquantel Tablets for Cats and K",
+      "brand": "Elanco Animal Health",
+      "esci_label": "C",
+      "token_overlap": 0.75,
+      "challenge": "High lexical overlap with query but is a Complement accessory, not target item"
+    },
+    {
+      "query": "1/2cc syringe without needle multiple use glass",
+      "product_title": "Bitomic 1ml Borosilicate Glass Syringe | 100 Pack Anti-Leak Luer Lock Syringe Without Needle | Accur",
+      "brand": "Bitomic",
+      "esci_label": "I",
+      "token_overlap": 0.5,
+      "challenge": "Shares query keywords but product category is Irrelevant"
+    },
+    {
+      "query": "1/2cc syringe without needle multiple use glass",
+      "product_title": "DEPEPE 120pcs 1ml Luer Slip Tip Syringe with Caps, Without Needle, for Pet Feeding and Industrial Us",
+      "brand": "DEPEPE",
+      "esci_label": "I",
+      "token_overlap": 0.5,
+      "challenge": "Shares query keywords but product category is Irrelevant"
+    },
+    {
+      "query": "1/2cc syringe without needle multiple use glass",
+      "product_title": "3ml Syringe Sterile with Luer Slip Tip - 100 Syringes by BH Supplies (No Needle) Individually Sealed",
+      "brand": "BH Supplies",
+      "esci_label": "S",
+      "token_overlap": 0.25,
+      "challenge": "Direct substitute from another brand requiring semantic equivalence"
+    }
+  ]
+}
