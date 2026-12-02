@@ -1,0 +1,24 @@
+{
+  "model_name": "DistilBERT Cross-Encoder",
+  "backbone": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "type": "transformer_cross_encoder",
+  "train_time_seconds": 645.14,
+  "ranking_metrics": {
+    "ndcg@10": 0.24656471780662315,
+    "mrr": 0.1430735708110387,
+    "num_evaluated_queries": 53
+  },
+  "classification_metrics": {
+    "accuracy": 0.2546563904945408,
+    "macro_f1": 0.17592625692726577,
+    "weighted_f1": 0.2672395773349627,
+    "f1_E": 0.0750400366048959,
+    "f1_S": 0.06109979633401222,
+    "f1_C": 0.11537680276254317,
+    "f1_I": 0.4521883920076118
+  },
+  "latency_ms": {
+    "batch_1_per_pair": 112.496,
+    "batch_32_per_pair": 81.45
+  }
+}
