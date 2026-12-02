@@ -1,0 +1,136 @@
+{
+  "dataset": {
+    "name": "Amazon Shopping Queries Dataset (ESCI Task 1 - Query-Product Ranking)",
+    "seed": 42,
+    "total_pairs": 60095,
+    "total_queries": 347,
+    "test_queries": 53,
+    "test_pairs": 9342
+  },
+  "models": {
+    "tfidf_cosine": {
+      "model_name": "TF-IDF Cosine Similarity",
+      "type": "unsupervised_lexical",
+      "ranking_metrics": {
+        "ndcg@10": 0.4031591828917968,
+        "mrr": 0.35442382073972606,
+        "num_evaluated_queries": 53
+      },
+      "latency_ms": {
+        "batch_1_per_pair": 4.245,
+        "batch_32_per_pair": 0.247
+      }
+    },
+    "handcrafted_gbdt": {
+      "model_name": "Hand-crafted Features + GBDT",
+      "type": "supervised_tabular_lexical",
+      "train_time_seconds": 44.67,
+      "ranking_metrics": {
+        "ndcg@10": 0.39073821522283286,
+        "mrr": 0.3511332580629715,
+        "num_evaluated_queries": 53
+      },
+      "classification_metrics": {
+        "accuracy": 0.3567758509955042,
+        "macro_f1": 0.2673115644811547,
+        "weighted_f1": 0.38806591381709804,
+        "f1_E": 0.1116564417177914,
+        "f1_S": 0.1375770020533881,
+        "f1_C": 0.43915343915343913,
+        "f1_I": 0.380859375
+      },
+      "feature_names": [
+        "tfidf_cos_title",
+        "tfidf_cos_desc",
+        "bm25_title",
+        "token_overlap_ratio",
+        "token_coverage_ratio",
+        "char_jaccard_3gram",
+        "length_ratio",
+        "query_len",
+        "title_len",
+        "brand_match",
+        "exact_match_flag"
+      ],
+      "latency_ms": {
+        "batch_1_per_pair": 52.031,
+        "batch_32_per_pair": 3.062
+      }
+    },
+    "distilbert_cross_encoder": {
+      "model_name": "DistilBERT Cross-Encoder",
+      "backbone": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "type": "transformer_cross_encoder",
+      "train_time_seconds": 645.14,
+      "ranking_metrics": {
+        "ndcg@10": 0.24656471780662315,
+        "mrr": 0.1430735708110387,
+        "num_evaluated_queries": 53
+      },
+      "classification_metrics": {
+        "accuracy": 0.2546563904945408,
+        "macro_f1": 0.17592625692726577,
+        "weighted_f1": 0.2672395773349627,
+        "f1_E": 0.0750400366048959,
+        "f1_S": 0.06109979633401222,
+        "f1_C": 0.11537680276254317,
+        "f1_I": 0.4521883920076118
+      },
+      "latency_ms": {
+        "batch_1_per_pair": 112.496,
+        "batch_32_per_pair": 81.45
+      }
+    }
+  },
+  "query_rewriting_ablation": {
+    "num_test_queries_modified": 12,
+    "total_test_queries": 53,
+    "gbdt_original_ndcg@10": 0.39073821522283286,
+    "gbdt_rewritten_ndcg@10": 0.3984151102217572,
+    "cross_encoder_original_ndcg@10": 0.24656471780662315,
+    "cross_encoder_rewritten_ndcg@10": 0.24310783237875175
+  },
+  "query_intent_distribution_test": {
+    "multi_term_descriptive": 18,
+    "exact_spec_or_model": 16,
+    "broad_category": 12,
+    "attribute_constrained": 7
+  },
+  "error_analysis_examples": [
+    {
+      "query": "byrokko shine brown tanning cream",
+      "product_title": "L'Or\u00e9al Paris Sublime Bronze Luminous Bronzer Self-Tanning Lotion, 6.7 oz.",
+      "true_label": "E",
+      "predicted_label": "I",
+      "predicted_score": 1.0977
+    },
+    {
+      "query": "cable matters 1ftpower",
+      "product_title": "Cable Matters 3-Pack Slim Series Short USB C Cable with 3A Fast Charging in Black 1 Foot for Samsung Galaxy S2",
+      "true_label": "E",
+      "predicted_label": "C",
+      "predicted_score": 1.458
+    },
+    {
+      "query": "lettering",
+      "product_title": "Skinny Letterboard Letters Set (Letters Only) Rae Dunn Inspired Font Letters for Letter Board Accessories, Fel",
+      "true_label": "I",
+      "predicted_label": "E",
+      "predicted_score": 1.6638
+    },
+    {
+      "query": "lettering",
+      "product_title": "Skinny Letterboard Letters Set (Letters Only) Rae Dunn Inspired Font Letters for Letter Board Accessories, Fel",
+      "true_label": "C",
+      "predicted_label": "E",
+      "predicted_score": 1.6638
+    },
+    {
+      "query": "byrokko shine brown tanning cream",
+      "product_title": "L'Or\u00e9al Paris Sublime Bronze Luminous Bronzer Self-Tanning Lotion, 6.7 oz.",
+      "true_label": "S",
+      "predicted_label": "I",
+      "predicted_score": 1.0977
+    }
+  ]
+}
